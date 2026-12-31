@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>লাকসাম রাইড ও ফটোগ্রাফি</title>
+<meta name="claude:search" content="A Bengali website for booking a ride around Laksam with optional photography and videography. A visitor fills a form that opens a WhatsApp message and pays by bKash or Nagad.">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3f5f2;--card:#fff;--ink:#17231b;--mut:#58665d;--line:#d6ded8;--acc:#0b6b3a;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1612;--card:#19241d;--ink:#e8f0ea;--mut:#9aaca0;--line:#2c3b31;--acc:#5ed39a;--on:#062014}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1612;--card:#19241d;--ink:#e8f0ea;--mut:#9aaca0;--line:#2c3b31;--acc:#5ed39a;--on:#062014}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Hind Siliguri",sans-serif}
+main{max-width:32rem;margin:auto;padding:1rem}
+h1{color:var(--acc);margin:0;line-height:1.3}h2{font-size:1.15rem;margin:0}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem;margin:.8rem 0}
+input,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.55rem;margin:.25rem 0}
+button,.btn{display:block;width:100%;text-align:center;text-decoration:none;font:700 1rem "Hind Siliguri",sans-serif;border:0;border-radius:8px;padding:.65rem;margin:.4rem 0;background:var(--acc);color:var(--on);cursor:pointer}
+a{color:var(--acc)}
+</style>
+</head>
+<body>
+<main>
+<h1>লাকসাম রাইড ও ফটোগ্রাফি</h1>
+<p><b>সব সময় পাবেন: ফুলগাঁও বাজার ও লাকসাম বাইপাস</b><br>লাকসাম, নাঙ্গলকোট, চৌদ্দগ্রাম, লালমাই, বাগমারা ও আশেপাশে যাওয়া যায়।</p>
+<a class="btn" href="https://wa.me/8801985173106" target="_blank" rel="noopener">💬 WhatsApp-এ মেসেজ করুন</a>
+<a class="btn" href="tel:01985173106">📞 কল করুন 01985173106</a>
+<section>
+<h2>রাইড বুক করুন</h2>
+<form id="f">
+<input id="name" placeholder="আপনার নাম" aria-label="নাম" required>
+<input id="from" list="pl" placeholder="কোথা থেকে" aria-label="কোথা থেকে" required>
+<input id="to" list="pl" placeholder="কোথায় যাবেন" aria-label="কোথায়" required>
+<datalist id="pl"><option>ফুলগাঁও বাজার</option><option>লাকসাম বাইপাস</option><option>লাকসাম রেলওয়ে জংশন</option><option>দৌলতগঞ্জ বাজার</option><option>মুদাফরগঞ্জ</option><option>নাঙ্গলকোট</option><option>চৌদ্দগ্রাম</option><option>লালমাই</option><option>বাগমারা</option></datalist>
+<a id="map" href="https://www.google.com/maps/search/?api=1&query=Laksam" target="_blank" rel="noopener">📍 ম্যাপে রাস্তা দেখুন</a>
+<input id="fare" type="number" min="0" placeholder="প্রস্তাবিত ভাড়া (ঐচ্ছিক)" aria-label="ভাড়া">
+<input id="ph" type="number" min="0" placeholder="কয়টি ফটো (প্রতিটি ৫ টাকা)" aria-label="ফটোর সংখ্যা">
+<input id="vd" type="number" min="0" placeholder="কয়টি ভিডিও (১৫–২০ সেকেন্ড, ২০ টাকা)" aria-label="ভিডিওর সংখ্যা">
+<p id="sum" role="status">ফটো-ভিডিও: ৳০</p>
+<button>WhatsApp-এ বুকিং পাঠান</button>
+</form>
+</section>
+<section>
+<h2>টাকা পরিশোধ</h2>
+<p>বিকাশ: <b>01985173106</b><br>নগদ: <b>01985173106</b></p>
+<p>ভাড়া ঠিক হওয়ার পর টাকা পাঠিয়ে TrxID WhatsApp-এ দিন। কাউকে PIN বা OTP দেবেন না।</p>
+</section>
+</main>
+<script>
+const v=id=>document.getElementById(id).value.trim();
+const extra=()=>5*(Number(v('ph'))||0)+20*(Number(v('vd'))||0);
+document.getElementById('f').oninput=()=>{
+  document.getElementById('sum').textContent='ফটো-ভিডিও: ৳'+extra().toLocaleString('bn-BD');
+  if(v('from')&&v('to'))document.getElementById('map').href='https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(v('from')+', Cumilla')+'&destination='+encodeURIComponent(v('to')+', Cumilla')};
+document.getElementById('f').onsubmit=e=>{e.preventDefault();
+  const msg=`রাইড বুকিং\nনাম: ${v('name')}\nকোথা থেকে: ${v('from')}\nকোথায়: ${v('to')}\nপ্রস্তাবিত ভাড়া: ${v('fare')||'আলোচনা সাপেক্ষে'}\nফটো: ${v('ph')||0}টি, ভিডিও: ${v('vd')||0}টি (৳${extra()})`;
+  window.open('https://wa.me/8801985173106?text='+encodeURIComponent(msg),'_blank','noopener')};
+</script>
+</body>
+</html>
